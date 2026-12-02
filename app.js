@@ -79,6 +79,8 @@
       deadline_lab_fmt: fmtMD(parseDate(s.deadline_lab)),
       deadline_abstract_fmt: fmtMD(parseDate(s.deadline_abstract)),
       deadline_register_fmt: fmtMD(parseDate(s.deadline_register)),
+      register_period: (() => { const a = parseDate(s.register_start), b = parseDate(s.deadline_register);
+        return a && b ? `${fmtMD(a)} – ${fmtMD(b)}` : b ? `~ ${fmtMD(b)}` : "추후 공지"; })(),
       title_en_html: esc(s.title_en || "").replace(/C\.\s?elegans/, "<i>C. elegans</i>"),
     };
     const v = { ...s, ...derived };
@@ -108,6 +110,8 @@
   function renderTimeline(s) {
     const items = [
       { k: "deadline_lab", label: "참석자 명단 제출 마감", sub: "연구실별 엑셀" },
+      { k: "abstract_start", label: "초록 접수 시작", sub: "구두 · 포스터 발표자" },
+      { k: "register_start", label: "KSMCB 사전등록 시작", sub: "개인별 등록 · 결제" },
       { k: "deadline_abstract", label: "초록 제출 마감", sub: "구두 · 포스터 발표자" },
       { k: "deadline_register", label: "KSMCB 사전등록 마감", sub: "개인별 등록 · 결제" },
       { k: "date_start", label: "학술발표회 개최", sub: s.venue || "", event: true },
@@ -121,6 +125,7 @@
     items.length = 0; items.push(...dated);
     const t = today();
     const nextIdx = items.findIndex((it) => it.d && it.d >= t);
+    $("#timeline").style.setProperty("--n", items.length);
     $("#timeline").innerHTML = items
       .map((it, i) => {
         if (!it.d) return `<li class="tl tba">
