@@ -10,7 +10,7 @@ window.SAMPLE_DATA = {
     venue_address: "경기도 시흥시 서울대학로 173",
     map_url: "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%8B%9C%ED%9D%A5%EC%BA%A0%ED%8D%BC%EC%8A%A4%20%EC%BB%A8%EB%B2%A4%EC%85%98%EC%84%BC%ED%84%B0",
     register_url: "https://www.ksmcb.or.kr/",
-    abstract_url: "", // 폼 점검이 끝나면 https://docs.google.com/forms/d/e/1FAIpQLSdjZuDTaggFYBXwk3S5mVH6cSpBGLbJBw7XnU5_iD4igVvJ0g/viewform
+    abstract_url: "https://docs.google.com/forms/d/e/1FAIpQLSdjZuDTaggFYBXwk3S5mVH6cSpBGLbJBw7XnU5_iD4igVvJ0g/viewform",
     deadline_lab: "2026-11-30",
     abstract_start: "2026-12-03",
     deadline_abstract: "2026-12-16",
