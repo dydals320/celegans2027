@@ -171,7 +171,7 @@
       .join("");
   }
 
-  /* ---------- 초록 제출 폼 (구글 폼을 페이지 안에 넣음) ---------- */
+  /* ---------- 초록 제출 (버튼 → 구글 폼 새 창) ---------- */
   function renderAbstract(s) {
     const box = $("#absForm");
     const url = String(s.abstract_url || "").trim();
@@ -185,13 +185,11 @@
       box.innerHTML = `<p class="empty">초록 접수가 마감되었습니다. (${esc(fmtMD(end))} 마감)</p>`;
       return;
     }
-    const m = url.match(/^https:\/\/docs\.google\.com\/forms\/[^?#]+/);
-    if (m) {
-      const src = m[0].replace(/\/(edit|viewform)?$/, "") + "/viewform?embedded=true";
-      box.innerHTML = `<iframe src="${esc(src)}" title="초록 제출 폼" loading="lazy">불러오는 중…</iframe>
-        <p class="abs-alt">폼이 보이지 않으면 <a href="${esc(url)}" target="_blank" rel="noopener">새 창에서 열기 ↗</a></p>`;
-    } else if (/^https?:\/\/(forms\.gle|goo\.gl)\/\w+/.test(url)) {
-      box.innerHTML = `<p class="empty"><a class="btn btn-primary" href="${esc(url)}" target="_blank" rel="noopener">초록 제출 폼 열기 ↗</a></p>`;
+    if (/^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)/.test(url)) {
+      box.innerHTML = `<div class="abs-cta">
+        <a class="btn btn-primary btn-lg" href="${esc(url)}" target="_blank" rel="noopener">초록 제출하기 ↗</a>
+        <p>마감 <b>${esc(fmtMD(end))}</b> · 구글 폼이 새 창에서 열립니다. 제출 후 받은 확인 메일의 링크로 마감 전까지 수정할 수 있습니다.</p>
+      </div>`;
     }
   }
 
