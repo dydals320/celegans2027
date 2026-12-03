@@ -97,6 +97,9 @@
       el.hidden = false; // 값이 있을 때만 보이는 링크 (예: 초록집 PDF)
     });
     if (s.title_en) document.title = s.title_en.replace(/^The\s+/, "");
+    // 값이 비어 있으면 하단 공동개최 줄·Contact 칸을 숨김
+    const co = $('[data-bind="cohosts"]'); if (co && !v.cohosts) co.parentElement.style.display = "none";
+    const mail = $("#mail"); if (mail && !v.contact_email) mail.parentElement.style.display = "none";
 
     // D-day
     const dd = $("#dday");
@@ -279,6 +282,5 @@
     const stayOpen = isOpen((d.settings || {}).stay_open);
     $("#stayDetail").hidden = !stayOpen;
     $("#stayTBA").hidden = stayOpen;
-    if (d.sampleUsed) $("#dataBadge").textContent = "※ 현재 예시 데이터로 표시 중입니다 (마스터 시트 연결 전).";
   });
 })();

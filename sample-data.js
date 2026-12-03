@@ -1,13 +1,14 @@
-/* 시트가 연결되기 전 보여줄 예시 데이터 (마스터 시트 예시 행과 동일). 실제 운영 시 수정 불필요. */
+/* 홈페이지에 보이는 내용 (마스터 시트 CSV를 연결하기 전까지는 이 파일이 실제 내용입니다).
+ * 일정·장소·공지·FAQ를 바꾸려면 여기를 고치면 됩니다. 프로그램은 program_open이 Y일 때만 보입니다. */
 window.SAMPLE_DATA = {
   settings: {
     title_ko: "제33회 한국분자세포생물학회 예쁜꼬마선충분과 학술발표회",
     title_en: "The 33rd Korean C. elegans Meeting",
     date_start: "2027-01-25",
     date_end: "2027-01-26",
-    venue: "서울대학교 시흥캠퍼스 컨벤션센터 (예시)",
-    venue_address: "경기도 시흥시 서울대학로 173 (예시)",
-    map_url: "https://map.naver.com/",
+    venue: "서울대학교 시흥캠퍼스 컨벤션센터",
+    venue_address: "경기도 시흥시 서울대학로 173",
+    map_url: "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%8B%9C%ED%9D%A5%EC%BA%A0%ED%8D%BC%EC%8A%A4%20%EC%BB%A8%EB%B2%A4%EC%85%98%EC%84%BC%ED%84%B0",
     register_url: "https://www.ksmcb.or.kr/",
     abstract_url: "", // 폼 점검이 끝나면 https://docs.google.com/forms/d/e/1FAIpQLSdjZuDTaggFYBXwk3S5mVH6cSpBGLbJBw7XnU5_iD4igVvJ0g/viewform
     deadline_lab: "2026-11-30",
@@ -16,9 +17,9 @@ window.SAMPLE_DATA = {
     register_start: "2026-12-07",
     deadline_register: "2026-12-21",
     checkin: "1일차 16:00 이후 / 체크아웃 2일차 11:00",
-    contact_email: "celegans2027@example.com",
+    contact_email: "", // 공개할 문의 이메일 (비우면 홈페이지 하단 Contact 숨김)
     organizer: "2027 예쁜꼬마선충분과 학술발표회 조직위원회",
-    cohosts: "한국분자세포생물학회 · K-CeRC (예시)",
+    cohosts: "", // 공동개최 표기 (비우면 하단 줄 숨김)
   },
   program: [
     ["1", "2027-01-25", "12:00", "13:00", "등록", "등록 및 포스터 부착", "", "", ""],
